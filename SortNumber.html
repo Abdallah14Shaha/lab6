@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SortNumber</title>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: white;
+      padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 30px;
+        border-radius: 5px;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid black;
+    }
+
+    .input-group {
+      display: flex;
+      justify-content: space-around;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .input-box {
+      text-align: center;
+    }
+
+    .input-box label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .input-box input {
+      width: 150px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid gray;
+      background-color: white;
+    }
+
+    .button-group {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 14px;
+      cursor: pointer;
+      background-color: grey;
+      border: 2px solid grey;
+      color: black;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background-color: gray;
+    }
+
+    .output-group {
+      display: flex;
+      justify-content: space-around;
+      gap: 20px;
+    }
+
+    .output-box {
+      text-align: center;
+    }
+
+    .output-box label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .output-box input {
+      width: 150px;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid gray;
+      background-color: white;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Sort Numbers</h2>
+  
+  <div class="section">
+    <div class="section-title">Input Section</div>
+    <p>
+      Enter a number in each of the boxes below and then click one of 
+      the buttons below to either sort the numbers into ascending order, or descending order.
+      The sorted numbers will be placed in the output section.
+    </p>
+    
+    <div class="input-group">
+      <div class="input-box">
+        <label>A</label>
+        <input type="number" id="n1" placeholder="">
+      </div>
+      <div class="input-box">
+        <label>B</label>
+        <input type="number" id="n2" placeholder="">
+      </div>
+      <div class="input-box">
+        <label>C</label>
+        <input type="number" id="n3" placeholder="">
+      </div>
+    </div>
+    
+    <div class="button-group">
+      <button onclick="ascending()">Sort in Ascending Order</button>
+      <button onclick="descending()">Sort in Descending Order</button>
+    </div>
+  </div>
+  
+  <div class="section">
+    <div class="section-title">Output Section</div>
+    <p>
+      Once you click on one of the buttons, the numbers in boxes A, B, 
+      and C will be sorted accordingly. The sorted numbers will then be 
+      placed in these boxes.
+    </p>
+    
+    <div class="output-group">
+      <div class="output-box">
+        <input id="r1" placeholder="" readonly>
+      </div>
+      <div class="output-box">
+        <input id="r2" placeholder="" readonly>
+      </div>
+      <div class="output-box">
+        <input id="r3" placeholder="" readonly>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+function ascending(){
+
+let arr = [
+Number(document.getElementById("n1").value),
+Number(document.getElementById("n2").value),
+Number(document.getElementById("n3").value)
+];
+
+arr.sort((a,b)=>a-b);
+
+document.getElementById("r1").value = arr[0];
+document.getElementById("r2").value = arr[1];
+document.getElementById("r3").value = arr[2];
+}
+
+function descending(){
+let arr = [
+Number(document.getElementById("n1").value),
+Number(document.getElementById("n2").value),
+Number(document.getElementById("n3").value)
+];
+arr.sort((a,b)=>b-a);
+document.getElementById("r1").value = arr[0];
+document.getElementById("r2").value = arr[1];
+document.getElementById("r3").value = arr[2];
+}
+</script>
+</body>
+</html>

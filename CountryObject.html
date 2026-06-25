@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Country Object9</title>
+
+    <style>
+        body{
+            text-align:center;
+            margin-top:50px;
+            background-color:lightgray;
+            font-family:Arial;
+        }
+
+        .container{
+            width:500px;
+            margin:auto;
+            background-color:white;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        button{
+            padding:10px 20px;
+            margin-top:15px;
+        }
+
+        #result{
+            margin-top:20px;
+            padding:10px;
+            background-color:white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>My Country Object</h2>
+    <button onclick="showCountry()">
+        Show Country Information
+    </button>
+    <div id="result"></div>
+</div>
+
+<script>
+    let myCountry = {
+        country:"Tanzania",
+        capital:"Dodoma",
+        language:"Swahili",
+        population:65,
+        neighbours:["Kenya","Uganda","Rwanda"],
+
+        describe:function(){
+            return this.country +
+            " has " +
+            this.population +
+            " million people, " +
+            this.language +
+            " speaking people, " +
+            this.neighbours.length +
+            " neighbouring countries and a capital called " +
+            this.capital;
+        },
+
+        checkIsland:function(){
+            this.isIsland =
+            this.neighbours.length === 0 ? true : false;
+        }
+    };
+
+    function showCountry(){
+        myCountry.checkIsland();
+        document.getElementById("result").innerHTML =
+        myCountry.describe() +
+        "<br><br>Is Island: " +
+        myCountry.isIsland;
+    }
+</script>
+
+</body>
+</html>
